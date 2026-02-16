@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="page-header">
+    <div>
+      <p class="eyebrow">ADMIN CONTROL</p>
+      <h2>Oversee schools, staff access, and system health.</h2>
+    </div>
+    <button class="btn primary">Open Dashboard</button>
+  </section>
+
+  <section class="grid-section">
+    <article>
+      <h3>Exam Publishing</h3>
+      <ul>
+        <li>Set schedules, attempt windows, and retry rules.</li>
+        <li>Approve drafts before public release.</li>
+        <li>Manage scoring keys and negative marking.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Live Monitoring</h3>
+      <ul>
+        <li>Track concurrent sessions and device status.</li>
+        <li>Flag anomalies and suspicious activity.</li>
+        <li>Send instant announcements to active tests.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Reports</h3>
+      <ul>
+        <li>Rank lists, district reports, and trend charts.</li>
+        <li>Export data to ERP or SIS systems.</li>
+        <li>Audit logs for compliance reviews.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h3>System overview</h3>
+      <span class="badge success">Operational</span>
+    </div>
+    <div class="metric-grid">
+      <div class="metric">
+        <p class="metric-value">{{ status.live_sessions }}</p>
+        <p class="metric-label">Live sessions</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value">{{ status.active_schools }}</p>
+        <p class="metric-label">Active schools</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value">{{ status.flagged_events }}</p>
+        <p class="metric-label">Flagged events</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value">{{ status.uptime }}</p>
+        <p class="metric-label">Uptime</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

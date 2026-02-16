@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="page-header">
+    <div>
+      <p class="eyebrow">TEACHER CONSOLE</p>
+      <h2>Create, schedule, and evaluate JEE mocks at scale.</h2>
+    </div>
+    <button class="btn primary">Create Exam</button>
+  </section>
+
+  <section class="grid-section">
+    <article>
+      <h3>Question Bank</h3>
+      <ul>
+        <li>Tag questions by chapter, difficulty, and syllabus mapping.</li>
+        <li>Upload images, diagrams, and formula sheets.</li>
+        <li>Reuse sections across mocks and assignments.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Groups &amp; Batches</h3>
+      <ul>
+        <li>Import student lists with roll numbers.</li>
+        <li>Assign different mock sets per batch.</li>
+        <li>Send reminders and attendance nudges.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Evaluation</h3>
+      <ul>
+        <li>Auto-grade objective questions instantly.</li>
+        <li>Export reports in PDF/CSV formats.</li>
+        <li>Monitor performance and class-wide trends.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h3>Teacher task queue</h3>
+      <span class="badge warning">Action needed</span>
+    </div>
+    <ul class="task-list">
+      {% for task in tasks %}
+        <li>{{ task }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h3>Recent exams</h3>
+      <span class="badge">Summary</span>
+    </div>
+    <div class="card-grid">
+      {% for exam in exams %}
+        <div class="card">
+          <p class="card-title">{{ exam.title }}</p>
+          <p class="card-meta">
+            {{ exam.questions }} Questions · {{ exam.duration }} · {{ exam.status }}
+          </p>
+          <div class="card-actions">
+            <button class="btn small">Edit</button>
+            <button class="btn ghost small">Preview</button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
